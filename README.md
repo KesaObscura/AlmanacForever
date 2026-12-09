@@ -21,14 +21,15 @@ addon. That is all.
 
 | Module | What it knows | Rebuilt |
 |---|---|---|
-| **Mana** | Mana restored or saved by about 45 items (potions, runes, mana gems, trinkets, other gear) and about 70 drinks | daily, from the Battle.net API |
-| **Worn** | What share of level 60 characters of each class and talent tree wears an item, per slot, in whole percents | daily |
+| **Mana** | Mana restored or saved by about 45 items (potions, runes, mana gems, trinkets, other gear) and about 70 drinks | daily, from the Battle.net API; a few items the API lacks carry a value read from their text in the game |
+| **Worn** | What share of level 60 characters of each class and talent tree wears an item or has an enchant, per slot, in whole percents | daily |
 | **Guilds** | A few rounded figures per guild of 20 or more members: size, level 60s, attuned to Onyxia, activity, joins and leaves as ranges (EU and US) | sizes daily, activity and joins/leaves weekly |
 
 **No player names in any file** (the guild file is keyed by guild name). Small groups are left
-out and figures are rounded. After 14 days (Worn) or 21 days (Guilds) the addon stops returning
-these figures, so other addons show nothing rather than old numbers. The addon collects nothing
-in your game and sends nothing anywhere; it only checks your region to load the right guild file.
+out, and the Worn and Guilds figures are rounded. After 14 days (Worn) or 21 days (Guilds) the
+addon's functions stop returning these figures, so addons that use these functions show nothing
+rather than old numbers. The addon collects nothing in your game and sends nothing anywhere; it
+only checks your region to load the right guild file.
 
 ![How the data gets to your addons](docs/images/almanac-forever-how-it-works.png)
 
@@ -96,7 +97,7 @@ The full field list is in [docs/API.md](docs/API.md).
 | `ageing` | older than usual (Worn 7+ days, Guilds 10+ days): usable, maybe show the date |
 | `expired` | too old (Worn after 14 days, Guilds after 21): nothing is returned |
 | `nodata` | no data: an empty file, no file for this region, or the region could not be told |
-| `unknown` | Guilds only: this guild is not in the file (fewer than 20 members, its roster was not read lately, or its name is used by two guilds of the region) |
+| `unknown` | Guilds only: this guild is not in the file (fewer than 20 members, its roster was not read in the last 3 days, or its name is used by two guilds of the region) |
 
 The mana data has no expiry: it is static game data.
 
@@ -104,7 +105,9 @@ The mana data has no expiry: it is static game data.
 
 A server reads the public Blizzard Battle.net API for WoW Forever every day, builds the
 figures and uploads a new file to CurseForge when the data changed (in practice most days).
-The figures are counted on the server; only rounded totals go into the file.
+The Worn and Guilds figures are counted on the server; only their rounded totals go into the
+files. The server also asks a second public source, only to find which characters and guilds to
+look up; both are named on the [privacy page](PRIVACY.md).
 
 This repository holds the code and the mana data. Its Worn and Guilds files are empty: the
 real ones ship **only in the CurseForge release**, so a copy straight from GitHub reports
@@ -116,17 +119,17 @@ Blizzard Entertainment.
 ## Privacy
 
 - The addon collects nothing in your game, has no saved variables and sends nothing.
-- The files contain no player names and no character lists: only rounded totals, per class and
-  talent tree (Worn) or per guild of 20 or more members (Guilds; guild names, yes; player
-  names, no).
-- After 14 days (Worn) or 21 days (Guilds) the addon stops returning these figures.
+- The files contain no player names and no character lists. Worn and Guilds hold only rounded
+  totals, per class and talent tree (Worn) or per guild of 20 or more members (Guilds; guild
+  names, yes; player names, no).
+- After 14 days (Worn) or 21 days (Guilds) the addon's functions stop returning these figures.
 - Questions about this data: **kesaobscura@gmail.com**.
 - The full page: [PRIVACY.md](PRIVACY.md).
 
 ## FAQ
 
 - **Do I have to install it?** Only if an addon you use asks for it. On its own it does nothing.
-- **Why so many updates?** The Worn figures change every day. A new file is uploaded only when
+- **Why so many updates?** The Worn figures change most days. A new file is uploaded only when
   something in it changed.
 - **Does it slow the game?** No: it only holds tables and has no frames and no events.
   The guild file of the other region is not kept in memory.
@@ -157,5 +160,6 @@ the game version, the addon version and the dates of the data:
 
 ## License
 
-Code: [MIT](LICENSE). The data files are figures derived from the Blizzard Battle.net API;
-Blizzard Entertainment keeps all rights to its game data.
+Code: [MIT](LICENSE). The data files are figures derived from the Blizzard Battle.net API (a few
+item values were read from the item's text in the game); Blizzard Entertainment keeps all rights
+to its game data.

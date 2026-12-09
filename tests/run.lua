@@ -65,7 +65,7 @@ for _, region in ipairs({ "eu", "us" }) do
   local gf = io.open("Data/Guilds_" .. region .. ".lua")
   if gf then
     gf:close()
-    dofile("Data/Guilds_" .. region .. ".lua")   -- a stub or the weekly file
+    dofile("Data/Guilds_" .. region .. ".lua")   -- a stub or the real file
   end
 end
 check("only the own region loads", DB.guilds == nil or DB.guilds.region == "eu")

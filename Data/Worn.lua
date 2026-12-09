@@ -1,1 +1,1 @@
--- Module "worn": no data in this build. The daily archive carries the real file.
+-- Module "worn": no data in this build. The CurseForge release carries the real file.

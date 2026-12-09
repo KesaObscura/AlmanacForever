@@ -45,7 +45,8 @@ rest is optional:
 | `level`, `spell`, `seen` | as above |
 
 The values come from the item texts of the Battle.net API. A few items the API does not list
-carry values measured in the game. The game itself is the truth: the data is a hint.
+carry values read from the item's text in the game. The game itself is the truth: the data is a
+hint.
 
 ## Worn
 
@@ -91,9 +92,10 @@ end
 
 Counted: level 60 characters who logged in within the last 14 days (Battle.net API), with gear
 read within 10 days and complete level 60 gear (empty core slots, fishing poles and mostly
-low-level gear are left out). All regions together. An item worn by fewer than 20 characters of
-a group is not listed (once listed it stays down to 15), and a tree entry can be hidden so that
-no small number can be worked out by subtraction: a missing item means "not shown", not 0 %.
+low-level gear are left out). All regions together. An item or enchant worn by fewer than 20
+characters of a group is not listed (once listed it stays while 15 or more wear it), and a tree
+entry can be hidden so that no small number can be worked out by subtraction: a missing item
+means "not shown", not 0 %.
 
 ## Guilds
 

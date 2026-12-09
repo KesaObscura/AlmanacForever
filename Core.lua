@@ -27,7 +27,8 @@ end
 
 -- Module "worn" (Data\Worn.lua, rebuilt daily): what level 60 characters wear, as whole percents per
 -- class, talent tree and slot group. Aggregates only, no names. Unlike the item data it EXPIRES:
--- past its window (windowDays after the build) nothing is returned, so an old file empties itself.
+-- past its window (windowDays after the build) GetWorn returns nothing; the table itself stays in
+-- AlmanacForever.worn.
 -- Returns the table (READ ONLY) or nil, then the state: "ok", "ageing" (7+ days), "expired", "nodata",
 -- then the age in days.
 DB.WORN_API = 1
@@ -58,8 +59,10 @@ end
 -- found by the guild's name. No names of players. It EXPIRES like the worn module. The sizes are
 -- rebuilt daily; active and joined / left once a week (DB.guilds.slowBuilt is their day).
 -- Returns a table or nil, then the state: "ok", "ageing" (10+ days), "expired", "nodata" (no file for
--- this region), "unknown" (guild not in the file: too small, new, or its name occurs twice), then the
--- age in days. The table (READ ONLY):
+-- this region, or the region could not be told), "unknown" (guild not in the file: fewer than 20
+-- members, its roster was not read in the last 3 days, or its name is used by two guilds of the
+-- region), then the age in days.
+-- The table (READ ONLY):
 --   members, level60     rounded to 5 below 100, to 10 from 100
 --   attuned              attuned to Onyxia, a LOWER bound in steps of 5 (0 = fewer than 5 known)
 --   active               percent of members seen in the last activeDays, in steps of 10, or nil

@@ -8,17 +8,17 @@ You only need Almanac Forever when an addon uses it, for example [Full Mana Fore
 
 ## What is inside
 
-- **Mana:** mana restored or saved by about 45 items (mana potions, Demonic and Dark Runes, mana gems, trinkets and other gear) and about 70 drinks. Read every day from the Blizzard Battle.net API; a few items the API does not list carry values measured in the game.
-- **Worn:** what share of level 60 characters of each class and talent tree wears an item, per slot, in whole percents. Rebuilt every day.
+- **Mana:** mana restored or saved by about 45 items (mana potions, Demonic and Dark Runes, mana gems, trinkets and other gear) and about 70 drinks. Read every day from the Blizzard Battle.net API; a few items the API does not list carry values read from the item's text in the game.
+- **Worn:** what share of level 60 characters of each class and talent tree wears an item or has an enchant, per slot, in whole percents. Rebuilt every day.
 - **Guilds:** a few rounded figures per guild of 20 or more members: size, level 60s, attuned to Onyxia, activity, joins and leaves as ranges. EU and US; only your own region is loaded. Sizes are rebuilt every day, activity and joins and leaves every week.
 
 ![How the data gets to your addons](https://raw.githubusercontent.com/KesaObscura/AlmanacForever/main/docs/images/almanac-forever-how-it-works.png)
 
 ## No player names, nothing sent
 
-- **No player names in any file**, no lists of characters: only rounded totals. The guild figures are found by the guild's name. Small groups are left out.
+- **No player names in any file**, no lists of characters. Worn and Guilds hold only rounded totals. The guild figures are found by the guild's name. Small groups are left out.
 - **Nothing is collected in your game.** The addon has no saved variables and sends nothing anywhere; it only checks your region to load the right guild file.
-- **No old numbers:** after 14 days (Worn) or 21 days (Guilds) the addon stops returning these figures. If Almanac Forever is not updated, other addons show nothing rather than old numbers.
+- **No old numbers:** after 14 days (Worn) or 21 days (Guilds) the addon's functions stop returning these figures. If Almanac Forever is not updated, addons that use these functions show nothing rather than old numbers.
 - **Light:** only data tables, no frames, no events.
 
 ## Updates
@@ -42,7 +42,7 @@ All fields, the freshness states and the version numbers: [README and API on Git
 
 ## Privacy and data source
 
-Game data: Blizzard Entertainment, via the Battle.net API. Not affiliated with or endorsed by Blizzard Entertainment. The figures are built on a server from the public API, and only rounded totals ship in this addon. Questions about this data: kesaobscura@gmail.com. More: [privacy page](https://github.com/KesaObscura/AlmanacForever/blob/main/PRIVACY.md).
+Game data: Blizzard Entertainment, via the Battle.net API. Not affiliated with or endorsed by Blizzard Entertainment. The Worn and Guilds figures are built on a server from public game data, and only their rounded totals ship in this addon. Questions about this data: kesaobscura@gmail.com. More: [privacy page](https://github.com/KesaObscura/AlmanacForever/blob/main/PRIVACY.md).
 
 ## More Forever addons
 

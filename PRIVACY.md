@@ -14,16 +14,17 @@ other addons can read.
 ## What is in its files
 
 - Item data of the game, for example how much mana a potion restores.
-- **Worn**: what share of level 60 characters of each class and talent tree wears an item, in
-  whole percents.
+- **Worn**: what share of level 60 characters of each class and talent tree wears an item or
+  has an enchant, in whole percents.
 - **Guilds**: per guild of 20 or more members its name and a few rounded figures such as its
   size. Guild names, yes; player names, no.
 
 The files contain no player names and no character lists. Figures in Worn and Guilds are
-rounded. A class or talent tree appears in Worn only with 300 or more characters; an item is
-listed from 20 wearers and stays listed down to 15. The addon's functions stop returning Worn
-figures 14 days and Guilds figures 21 days after the file was built. Worn and Guilds are built from data fetched in
-the 30 days before the build; item data is static and has no such limit.
+rounded. A class or talent tree appears in Worn only with 300 or more characters. An item or
+enchant is listed for a class or tree once 20 of its characters wear it, and is dropped again
+when fewer than 15 do. The addon's functions stop returning Worn figures 14 days and Guilds
+figures 21 days after the file was built. Worn and Guilds are built from data fetched in the 30
+days before the build; item data is static and has no such limit.
 
 ## Where the data comes from
 
@@ -32,7 +33,7 @@ public sources:
 
 - **Blizzard's Battle.net API**: guild rosters and the public pages of characters, such as level,
   class, equipment, talents and achievements. The values in the files come from here, except a
-  few item values measured by hand in the game because the API lacks them.
+  few item values read from the item's text in the game because the API lacks them.
 - **The Warcraft Logs API**: only to find characters and guilds. Player names in public reports
   and guild names in the guild list, with report codes and guild ids to keep track, show what to
   look up at Blizzard. Fights, rankings and parses are not read, and no value in the files is
