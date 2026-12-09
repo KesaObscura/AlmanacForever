@@ -20,9 +20,9 @@ other addons can read.
   size. Guild names, yes; player names, no.
 
 The files contain no player names and no character lists. Figures in Worn and Guilds are
-rounded. A class or talent tree appears in Worn only with 300 or more characters, an item only
-when at least 15 of them wear it. The addon's functions stop returning Worn figures 14 days and
-Guilds figures 21 days after the file was built. Worn and Guilds are built from data fetched in
+rounded. A class or talent tree appears in Worn only with 300 or more characters; an item is
+listed from 20 wearers and stays listed down to 15. The addon's functions stop returning Worn
+figures 14 days and Guilds figures 21 days after the file was built. Worn and Guilds are built from data fetched in
 the 30 days before the build; item data is static and has no such limit.
 
 ## Where the data comes from
