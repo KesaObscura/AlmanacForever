@@ -58,6 +58,8 @@ check("guild broken line", select(2, DB:GetGuild("Broken", 1800000000 + 86400)) 
 check("guild ageing", select(2, DB:GetGuild("Night Watch", 1800000000 + 11 * 86400)) == "ageing")
 g, gs = DB:GetGuild("Night Watch", 1800000000 + 22 * 86400)
 check("guild expires", g == nil and gs == "expired")
+DB.guilds.data = { ["Night Watch"] = "55 0 0 - - - - -" }
+check("a replaced data table is read anew", DB:GetGuild("Night Watch", 1800000000).members == 55)
 DB.guilds = nil
 for _, region in ipairs({ "eu", "us" }) do
   local gf = io.open("Data/Guilds_" .. region .. ".lua")

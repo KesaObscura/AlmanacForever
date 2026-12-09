@@ -68,7 +68,7 @@ end
 --                        a range code or nil (not known for this guild): 0 = fewer than 5,
 --                        1 = 5 to 10, 2 = 11 to 25, 3 = more than 25
 DB.GUILDS_API = 1
-local parsed = {}   -- per guild name: guilds with equal figures must not share one table
+local parsed, parsedFor = {}, nil   -- per guild name: guilds with equal figures must not share one table
 local function num(s) if s == "-" then return nil end return tonumber(s) end
 function DB:GetGuild(name, now)
   local g = self.guilds
@@ -78,6 +78,7 @@ function DB:GetGuild(name, now)
   local age = ((now or time()) - g.builtTime) / 86400
   if age > (g.windowDays or 21) then return nil, "expired", age end
   local state = age >= 10 and "ageing" or "ok"
+  if parsedFor ~= g.data then parsed, parsedFor = {}, g.data end   -- another data table: nothing parsed is kept
   local s = type(name) == "string" and g.data[name]
   if not s then return nil, "unknown", age end
   local t = parsed[name]
