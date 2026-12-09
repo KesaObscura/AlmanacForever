@@ -9,7 +9,7 @@
 A data library for **WoW Forever** (World of Warcraft: Forever, "Classic+", client 1.60.1).
 It has **no window and no commands**: it holds game data, and other addons read it.
 [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever) is the first addon
-that uses it.
+that reads it, from its version 1.0.3 on.
 
 ![Almanac Forever: the data behind WoW Forever addons](docs/images/almanac-forever-banner.png)
 

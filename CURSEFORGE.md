@@ -1,6 +1,6 @@
 **The data library behind WoW Forever addons: how much mana potions, runes and drinks restore, what level 60 characters wear, and a few figures per guild. No window, no commands: other addons read it.**
 
-You only need Almanac Forever when an addon asks for it, for example [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever). An addon that lists it as a required dependency gets it installed by the CurseForge app. Keep it updated like any other addon: that is all.
+You only need Almanac Forever when an addon uses it, for example [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever) from its version 1.0.3 on. An addon that lists it as a required dependency gets it installed by the CurseForge app. Keep it updated like any other addon: that is all.
 
 ![Almanac Forever: the data behind WoW Forever addons](https://raw.githubusercontent.com/KesaObscura/AlmanacForever/main/docs/images/almanac-forever-banner.png)
 
