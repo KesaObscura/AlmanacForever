@@ -151,8 +151,8 @@ the game version, the addon version and the dates of the data:
 ## More Forever addons
 
 - [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever): never waste a mana potion in WoW Forever: the right potion, rune, mana gem or mana spell lights up when it fits your missing mana.
-- [Last Breath Forever](https://www.curseforge.com/wow/addons/last-breath-forever): time to die (TTD) for WoW Forever: about how many seconds your target and every enemy have left, also above their nameplates.
-- [VertiCrop](https://www.curseforge.com/wow/addons/verticrop): a 9:16 frame with Shorts, TikTok and Reels safe zones, to record vertical video in the game.
+- [Last Breath Forever](https://www.curseforge.com/wow/addons/last-breath-forever): time to die (TTD) for WoW Forever: about how many seconds your target, your focus and every enemy have left, live in combat, also beside their nameplates.
+- [VertiCrop](https://www.curseforge.com/wow/addons/verticrop): 9:16 crop frame with YouTube Shorts, TikTok and Instagram Reels safe zones in WoW, also on WoW Forever: lay out your UI for vertical video before you record.
 
 ## License
 
