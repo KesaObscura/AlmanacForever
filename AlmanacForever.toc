@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Almanac Forever
+## Notes: Data library for WoW Forever addons: mana items and drinks, gear worn at level 60, guild figures. No player names.
+## Author: KesaObscura
+## Version: @project-version@
+## X-Category: Library
+## IconTexture: Interface\AddOns\AlmanacForever\icon
+
+Core.lua
+Data\Items.lua
+Data\Worn.lua
+Data\Guilds_eu.lua
+Data\Guilds_us.lua

@@ -1,0 +1,92 @@
+-- Almanac Forever: data only, no frames, no saved variables.
+-- Other addons read it through the functions below; the data file is rebuilt by the server every
+-- day and released only when it changed. built / builtTime: date of the data. The mana module is
+-- static item data and never expires; the worn and guilds modules expire (see below).
+AlmanacForever = AlmanacForever or {}
+local DB = AlmanacForever
+
+DB.API = 1               -- version of the functions below
+-- empty until Data\Items.lua loads (a broken or missing data file never breaks a consumer's pairs())
+DB.items = DB.items or {}
+DB.drinks = DB.drinks or {}
+
+-- The returned tables are shared and READ ONLY: copy what you need, never change them.
+-- items[id] = { spell, min, max, pct, over, cd, level, class, pvp, hpCost, hpCostPct, kind, save, seen, source }
+-- seen: the day the value was last confirmed. source = "game": the Battle.net API has no entry for
+-- this item, the value was read from the item's text in the game on that day (otherwise nil = API)
+-- save = true: the item saves mana (min/max = about how much) instead of restoring it
+-- kind: "potion", "rune", "gear", "save" or "other" (a guess: shared cooldowns are only visible in game)
+function DB:GetManaItems()
+  return self.items, self.built, self.format
+end
+
+-- drinks[id] = { spell, mana, pct, dur, level, seen }: food and drink, seated (for timers)
+function DB:GetDrinks()
+  return self.drinks, self.built, self.format
+end
+
+-- Module "worn" (Data\Worn.lua, rebuilt daily): what level 60 characters wear, as whole percents per
+-- class, talent tree and slot group. Aggregates only, no names. Unlike the item data it EXPIRES:
+-- past its window (windowDays after the build) nothing is returned, so an old file empties itself.
+-- Returns the table (READ ONLY) or nil, then the state: "ok", "ageing" (7+ days), "expired", "nodata",
+-- then the age in days.
+DB.WORN_API = 1
+function DB:GetWorn(now)
+  local w = self.worn
+  if type(w) ~= "table" or w.format ~= 1 or type(w.builtTime) ~= "number" or type(w.items) ~= "table" then
+    return nil, "nodata"
+  end
+  local age = ((now or time()) - w.builtTime) / 86400
+  if age > (w.windowDays or 14) then return nil, "expired", age end
+  return w, age >= 7 and "ageing" or "ok", age
+end
+
+-- The region this client plays in: "eu", "us" or nil when it cannot be told. The per-region data
+-- files load only for their own region.
+local PORTALS = { EU = "eu", US = "us" }
+local REGION_IDS = { [1] = "us", [3] = "eu" }
+function DB:Region()
+  if self.region == nil then
+    local portal = GetCVar and GetCVar("portal")
+    self.region = (type(portal) == "string" and PORTALS[portal:upper()])
+      or (GetCurrentRegion and REGION_IDS[GetCurrentRegion()]) or false
+  end
+  return self.region or nil
+end
+
+-- Module "guilds" (Data\Guilds_<region>.lua): rounded figures per guild of 20 or more members,
+-- found by the guild's name. No names of players. It EXPIRES like the worn module. The sizes are
+-- rebuilt daily; active and joined / left once a week (DB.guilds.slowBuilt is their day).
+-- Returns a table or nil, then the state: "ok", "ageing" (10+ days), "expired", "nodata" (no file for
+-- this region), "unknown" (guild not in the file: too small, new, or its name occurs twice), then the
+-- age in days. The table (READ ONLY):
+--   members, level60     rounded to 5 below 100, to 10 from 100
+--   attuned              attuned to Onyxia, a LOWER bound in steps of 5 (0 = fewer than 5 known)
+--   active               percent of members seen in the last activeDays, in steps of 10, or nil
+--                        (guilds under minActive members, logins not known, or new to the file)
+--   joined7, left7, joined30, left30
+--                        a range code or nil (not known for this guild): 0 = fewer than 5,
+--                        1 = 5 to 10, 2 = 11 to 25, 3 = more than 25
+DB.GUILDS_API = 1
+local parsed = {}
+local function num(s) if s == "-" then return nil end return tonumber(s) end
+function DB:GetGuild(name, now)
+  local g = self.guilds
+  if type(g) ~= "table" or g.format ~= 1 or type(g.builtTime) ~= "number" or type(g.data) ~= "table" then
+    return nil, "nodata"
+  end
+  local age = ((now or time()) - g.builtTime) / 86400
+  if age > (g.windowDays or 21) then return nil, "expired", age end
+  local state = age >= 10 and "ageing" or "ok"
+  local s = type(name) == "string" and g.data[name]
+  if not s then return nil, "unknown", age end
+  local t = parsed[s]
+  if not t then
+    local m, l, a, p, j7, l7, j30, l30 = s:match("^(%S+) (%S+) (%S+) (%S+) (%S+) (%S+) (%S+) (%S+)$")
+    if not m then return nil, "unknown", age end
+    t = { members = num(m), level60 = num(l), attuned = num(a), active = num(p),
+          joined7 = num(j7), left7 = num(l7), joined30 = num(j30), left30 = num(l30) }
+    parsed[s] = t
+  end
+  return t, state, age
+end
