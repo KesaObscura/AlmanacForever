@@ -1,7 +1,7 @@
 # Almanac Forever – data library for WoW Forever addons
 
 [![Release](https://img.shields.io/github/v/release/KesaObscura/AlmanacForever)](https://github.com/KesaObscura/AlmanacForever/releases/latest)
-[![CurseForge](https://img.shields.io/curseforge/dt/CURSEFORGE_PROJECT_ID?label=CurseForge)](https://www.curseforge.com/wow/addons/almanac-forever)
+[![CurseForge](https://img.shields.io/curseforge/dt/1862981?label=CurseForge)](https://www.curseforge.com/wow/addons/almanac-forever)
 [![License: MIT](https://img.shields.io/github/license/KesaObscura/AlmanacForever)](LICENSE)
 
 **Download:** [CurseForge](https://www.curseforge.com/wow/addons/almanac-forever), or the CurseForge app.
