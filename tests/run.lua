@@ -49,6 +49,10 @@ check("guild ok", gs == "ok" and g.members == 210 and g.level60 == 40 and g.attu
 check("guild ranges", g.joined7 == 0 and g.left7 == 1 and g.joined30 == nil and g.left30 == nil)
 g, gs = DB:GetGuild("Small Band", 1800000000 + 86400)
 check("guild unknown parts are nil", g.members == 25 and g.active == nil and g.joined7 == nil)
+DB.guilds.data["Other Band"] = "25 0 0 - - - - -"   -- the same figures as Small Band
+local other = DB:GetGuild("Other Band", 1800000000 + 86400)
+check("guilds with equal figures get their own tables", other ~= g and other.members == 25)
+check("the same guild keeps its table", DB:GetGuild("Small Band", 1800000000 + 86400) == g)
 check("guild not listed", select(2, DB:GetGuild("Nobody", 1800000000 + 86400)) == "unknown")
 check("guild broken line", select(2, DB:GetGuild("Broken", 1800000000 + 86400)) == "unknown")
 check("guild ageing", select(2, DB:GetGuild("Night Watch", 1800000000 + 11 * 86400)) == "ageing")

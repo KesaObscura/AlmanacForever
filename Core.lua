@@ -68,7 +68,7 @@ end
 --                        a range code or nil (not known for this guild): 0 = fewer than 5,
 --                        1 = 5 to 10, 2 = 11 to 25, 3 = more than 25
 DB.GUILDS_API = 1
-local parsed = {}
+local parsed = {}   -- per guild name: guilds with equal figures must not share one table
 local function num(s) if s == "-" then return nil end return tonumber(s) end
 function DB:GetGuild(name, now)
   local g = self.guilds
@@ -80,13 +80,13 @@ function DB:GetGuild(name, now)
   local state = age >= 10 and "ageing" or "ok"
   local s = type(name) == "string" and g.data[name]
   if not s then return nil, "unknown", age end
-  local t = parsed[s]
+  local t = parsed[name]
   if not t then
     local m, l, a, p, j7, l7, j30, l30 = s:match("^(%S+) (%S+) (%S+) (%S+) (%S+) (%S+) (%S+) (%S+)$")
     if not m then return nil, "unknown", age end
     t = { members = num(m), level60 = num(l), attuned = num(a), active = num(p),
           joined7 = num(j7), left7 = num(l7), joined30 = num(j30), left30 = num(l30) }
-    parsed[s] = t
+    parsed[name] = t
   end
   return t, state, age
 end
