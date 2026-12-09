@@ -42,7 +42,7 @@ All fields, the freshness states and the version numbers: [README and API on Git
 
 ## Privacy and data source
 
-Game data: Blizzard Entertainment, via the Battle.net API. Not affiliated with or endorsed by Blizzard Entertainment. The figures are built on a server from the public API, and only rounded totals ship in this addon. Questions about this data: kesaobscura@gmail.com.
+Game data: Blizzard Entertainment, via the Battle.net API. Not affiliated with or endorsed by Blizzard Entertainment. The figures are built on a server from the public API, and only rounded totals ship in this addon. Questions about this data: kesaobscura@gmail.com. More: [privacy page](https://github.com/KesaObscura/AlmanacForever/blob/main/PRIVACY.md).
 
 ## More Forever addons
 

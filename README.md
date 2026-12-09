@@ -121,6 +121,7 @@ Blizzard Entertainment.
   names, no).
 - After 14 days (Worn) or 21 days (Guilds) the addon stops returning these figures.
 - Questions about this data: **kesaobscura@gmail.com**.
+- The full page: [PRIVACY.md](PRIVACY.md).
 
 ## FAQ
 
