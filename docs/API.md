@@ -15,29 +15,52 @@ local items, built, format = AlmanacForever:GetManaItems()
 local drinks, built, format = AlmanacForever:GetDrinks()
 ```
 
-`built` is the date of the data (`"2026-12-08"`), `format` is `1`. When the data file is missing
-both tables are empty (never `nil`) and `built` and `format` are `nil`. The mana data does not expire.
+`built` is the date of the data (`"2026-12-11"`). `format` is `2` (was `1` until 10 Dec 2026).
+When the data file is missing, both tables are empty (never `nil`) and `built` and `format` are
+`nil`. The mana data does not expire.
 
-`items[itemId]`: `kind` and `seen` are always set, and every item has `min`/`max` or `pct`; the
-rest is optional:
+**Which items are in it.** Rules decide, not a list of ids. An item is in the table when one of its
+texts ("Use:", "Equip:", "Chance on hit:") speaks of mana, Spirit, Intellect, regeneration or spell
+costs, or when a weapon or armour piece has Spirit, Intellect or mana per 5 sec. Every fact the
+rules read goes in, without judging it: your addon decides what it uses.
+
+`items[itemId]`: `when`, `kind` and `seen` are always set; every other field only when the text or
+the stats have it.
+
+**Top level: the use effect.** For an item without one, its "Equip:" texts are here instead, or
+else its "Chance on hit:" texts.
 
 | Field | Meaning |
 |---|---|
-| `min`, `max` | mana restored (or saved, see `save`) |
+| `when` | `"use"`, `"equip"`, `"proc"`, `"resurrect"` or `"permanent"` (enchants and the like) |
+| `target` | whose mana or stat it is: `"self"`, `"friendly"` (a friendly target, may be you), `"party"`, `"other"` or `"enemy"` |
+| `min`, `max` | mana restored |
 | `pct` | instead of `min`/`max`: share of maximum mana (`0.2` = 20 %) |
 | `over` | seconds the restore takes (missing = instant) |
-| `cd` | cooldown in seconds |
-| `level` | required level |
-| `class` | only this class (`"MAGE"`, `"WARLOCK"`, …) |
-| `pvp` | `true`: battlegrounds only |
+| `costCut`, `costCutPct` | spells cost this much less mana per cast, or this share less (`1` = nothing) |
+| `costCutFor` | which spells: `"all"`, or the words of the text (`"healing spells"`, `"Arcane Shot"`) |
+| `costCutCasts` | for this many casts (`1` = your next spell); missing when it lasts `dur` |
+| `mp5`, `regenPct`, `castRegenPct` | mana per 5 sec; share more regeneration; share of regeneration that continues while casting |
+| `spirit`, `spiritPct`, `int`, `intPct`, `maxMana` | stat changes (a cut is negative) |
+| `dur`, `cd` | duration and cooldown in seconds |
 | `hpCost`, `hpCostPct` | health it costs (runes): up to this much, or this share of maximum health |
-| `kind` | `"potion"`, `"rune"`, `"gear"`, `"save"` or `"other"` – only a hint: which items share a cooldown is only visible in the game |
-| `save` | `true`: the item lowers spell costs; `min`/`max` = about how much mana it saves (the reduction per spell × 3 spells) |
+| `zone`, `requires` | limits named in the text: where it works; what it needs (`"Lei of Lillies"`) |
 | `spell` | spell id of the use effect |
-| `seen` | the day the value was last confirmed |
-| `source` | `"game"`: the Battle.net API has no entry for this item, the value was read from the item's text in the game on the day in `seen`; `nil` = read from the API |
+| `level`, `class`, `slot`, `pvp` | required level; only this class (`"MAGE"`); equipment slot (`"TRINKET"`); `true` = battlegrounds only |
+| `kind` | `"potion"`, `"rune"`, `"gear"`, `"save"` or `"other"`: only a hint, because which items share a cooldown is only visible in the game |
+| `seen` | the day the item was last read |
+| `source` | `"game"`: the Battle.net API has no entry for this item, so the values were read in the game; `nil` = read from the API |
+| `text` | the item's texts as the API gives them, one per line |
 
-`drinks[itemId]` (food and drink, seated):
+**Sub-tables**, with the same field names:
+
+- `equip`: the numbers of the "Equip:" texts.
+- `proc`: the numbers of the "Chance on hit:" texts, and of enchants that fire on hit.
+- `stats`: `spirit`, `int` and `mp5` of a weapon or armour piece.
+
+All shares are fractions (`0.05` = 5 %).
+
+`drinks[itemId]` (food and drink, seated; unchanged since format 1):
 
 | Field | Meaning |
 |---|---|
@@ -46,9 +69,9 @@ rest is optional:
 | `dur` | seconds |
 | `level`, `spell`, `seen` | as above |
 
-The values come from the item texts of the Battle.net API. A few items the API does not list
-carry values read from the item's text in the game. The game itself is the truth: the data is a
-hint.
+The values come from the item texts and stats of the Battle.net API. A few items the API does not
+list carry values read from the item's text in the game. The game itself is the truth: the data is
+a hint.
 
 ## Worn
 

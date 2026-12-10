@@ -21,7 +21,7 @@ addon. That is all.
 
 | Module | What it knows | Rebuilt |
 |---|---|---|
-| **Mana** | Mana restored or saved by about 45 items (potions, runes, mana gems, trinkets, other gear) and about 70 drinks | daily, from the Battle.net API; a few items the API lacks carry a value read from their text in the game |
+| **Mana** | What about 2,700 items do for mana: mana restored, cheaper spells, mana regeneration, Spirit, Intellect and maximum mana (potions, runes, mana gems, gear, enchants and more), and about 70 drinks | daily, from the Battle.net API; a few items the API lacks carry values read in the game |
 | **Worn** | What share of level 60 characters of each class and talent tree wears an item or has an enchant, per slot, in whole percents | daily |
 | **Guilds** | A few rounded figures per guild of 20 or more members: size, level 60s, attuned to Onyxia, activity, joins and leaves as ranges (EU and US) | sizes daily, activity and joins/leaves weekly |
 
@@ -57,8 +57,9 @@ if not A then return end              -- not installed (OptionalDeps)
 -- Mana: items and drinks, no expiry (static game data)
 local items, built, format = A:GetManaItems()
 for id, it in pairs(items) do
-  -- it.min / it.max mana (or it.pct of maximum mana), it.over = seconds, it.cd = cooldown,
-  -- it.kind = "potion" | "rune" | "gear" | "save" | "other", it.save = true: saves mana
+  -- it.when = "use" | "equip" | "proc" | "resurrect" | "permanent", it.min / it.max mana
+  -- (or it.pct of maximum mana), it.costCut, it.mp5, it.spirit, it.int, it.cd, ...;
+  -- it.equip / it.proc / it.stats = the same fields for equip, on-hit and the item's stats
 end
 local drinks = A:GetDrinks()          -- drinks[id] = { mana or pct, dur, level, ... }
 

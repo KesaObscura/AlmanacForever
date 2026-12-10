@@ -1,4 +1,4 @@
-**The data library behind WoW Forever addons: how much mana potions, runes and drinks restore, what level 60 characters wear, and a few figures per guild. No window, no commands: other addons read it.**
+**The data library behind WoW Forever addons: what items and drinks do for mana, what level 60 characters wear, and a few figures per guild. No window, no commands: other addons read it.**
 
 You only need Almanac Forever when an addon uses it, for example [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever) from its version 1.0.3 on. An addon that lists it as a required dependency gets it installed by the CurseForge app. Keep it updated like any other addon: that is all.
 
@@ -8,7 +8,7 @@ You only need Almanac Forever when an addon uses it, for example [Full Mana Fore
 
 ## What is inside
 
-- **Mana:** mana restored or saved by about 45 items (mana potions, Demonic and Dark Runes, mana gems, trinkets and other gear) and about 70 drinks. Read every day from the Blizzard Battle.net API; a few items the API does not list carry values read from the item's text in the game.
+- **Mana:** what about 2,700 items do for mana (mana restored, cheaper spells, mana regeneration, Spirit, Intellect and maximum mana: potions, runes, mana gems, gear, enchants and more) and about 70 drinks. Read every day from the Blizzard Battle.net API; a few items the API does not list carry values read in the game.
 - **Worn:** what share of level 60 characters of each class and talent tree wears an item or has an enchant, per slot, in whole percents. Rebuilt every day.
 - **Guilds:** a few rounded figures per guild of 20 or more members: size, level 60s, attuned to Onyxia, activity, joins and leaves as ranges. EU and US; only your own region is loaded. Sizes are rebuilt every day, activity and joins and leaves every week.
 
@@ -32,7 +32,7 @@ Add `## Dependencies: AlmanacForever` (or `## OptionalDeps: AlmanacForever`) to 
 ```lua
 local A = AlmanacForever
 if not A then return end                -- not installed
-local items, built = A:GetManaItems()   -- items[id] = { min, max, over, cd, kind, ... }
+local items, built = A:GetManaItems()   -- items[id] = { when, min, max, costCut, mp5, ... }
 local drinks = A:GetDrinks()
 local worn, state = A:GetWorn()         -- nil once the file is too old
 local guild = A:GetGuild("Guild Name")  -- { members, level60, attuned, active, ... } or nil
