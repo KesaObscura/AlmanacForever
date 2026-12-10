@@ -1,7 +1,8 @@
 # Almanac Forever – API
 
 Global: `AlmanacForever`. Every table it returns is shared and **read only**. With two copies of
-the addon installed, the newest code and the newest data are used, whatever the load order.
+the addon installed (both 1.0.20261211 or later), the newest code and the newest data are used,
+whatever the load order.
 
 Version fields: `API` (the functions), `format` (the mana data), `WORN_API`, `GUILDS_API`.
 They only grow; a consumer that sees a higher number than it knows should check its

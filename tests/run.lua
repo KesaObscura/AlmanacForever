@@ -140,5 +140,13 @@ for _, region in ipairs({ "eu", "us" }) do
     check(region .. ": older guild data is not loaded over newer", DB.guilds == mine)
   end
 end
+-- an older Core loaded after this one keeps away from the functions (a second copy of the addon)
+local mine = DB.GetGuild
+DB.CORE = 99
+dofile("Core.lua")
+check("an older Core does not replace a newer one", DB.GetGuild == mine and DB.CORE == 99)
+DB.CORE = nil
+dofile("Core.lua")
+check("a newer Core replaces an older one", DB.GetGuild ~= mine and DB.CORE == 2)
 print(passed .. " passed, " .. failed .. " failed")
 if failed > 0 then os.exit(1) end

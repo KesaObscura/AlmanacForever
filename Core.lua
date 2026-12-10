@@ -6,7 +6,8 @@ AlmanacForever = AlmanacForever or {}
 local DB = AlmanacForever
 
 -- A second copy of the addon (two folders, an old one left behind): the newest code stays, in any
--- load order; the data files keep the newest data the same way (they compare builtTime).
+-- load order, between copies that have this check (from version 1.0.20261211); the data files keep
+-- the newest data the same way (they compare builtTime). An older copy without it can still win.
 local CORE = 2
 if (DB.CORE or 0) > CORE then return end
 DB.CORE = CORE
@@ -120,6 +121,7 @@ function DB:GetGuild(name, now)
   local age, expired = age_of(g, 21, now)
   if expired then
     g.data = nil
+    parsed, lines, parsedFor = {}, {}, nil   -- nothing of the old list stays in the lookup either
     return nil, "expired", age
   end
   if type(g.data) ~= "table" and type(g.data) ~= "string" then return nil, "nodata" end
