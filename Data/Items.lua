@@ -1,6 +1,7 @@
 -- Almanac Forever, module mana. Generated daily. Static game data from the Battle.net API (WoW Forever);
 -- values are hints: the game itself is the truth.
 local DB = AlmanacForever
+if not DB or (DB.builtTime or 0) > 1796798281 then return end
 DB.format = 1
 DB.built = "2026-12-09"
 DB.builtTime = 1796798281

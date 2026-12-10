@@ -1,6 +1,7 @@
 # Almanac Forever – API
 
-Global: `AlmanacForever`. Every table it returns is shared and **read only**.
+Global: `AlmanacForever`. Every table it returns is shared and **read only**. With two copies of
+the addon installed, the newest code and the newest data are used, whatever the load order.
 
 Version fields: `API` (the functions), `format` (the mana data), `WORN_API`, `GUILDS_API`.
 They only grow; a consumer that sees a higher number than it knows should check its
@@ -54,7 +55,8 @@ hint.
 local worn, state, age = AlmanacForever:GetWorn([now])
 ```
 
-`now` is a Unix time (default `time()`). Returns the table or `nil`, the state (`"ok"`, `"ageing"`
+`now` is a Unix time (default: the realm's time, `GetServerTime()`; `time()` where the game gives
+none). Returns the table or `nil`, the state (`"ok"`, `"ageing"`
 from 7 days, `"expired"` after `windowDays` = 14, `"nodata"`) and the age in days (fractional;
 `nil` with `"nodata"`).
 
@@ -62,7 +64,7 @@ from 7 days, `"expired"` after `windowDays` = 14, `"nodata"`) and the age in day
 |---|---|
 | `format`, `built`, `builtTime` | `1`, date and Unix time of the build |
 | `oldestSource` | date of the oldest gear read that went into it |
-| `windowDays` | after this many days the table is no longer returned |
+| `windowDays` | after this many days the table is no longer returned, and at login its figures are removed from `AlmanacForever.worn` too (the dates stay) |
 | `minGroup` | a class or talent tree table needs this many characters |
 | `spec.minPoints`, `spec.margin` | a character counts for a talent tree with at least `minPoints` spent and a lead of `margin` over the second tree; others count for the class only |
 | `n[classId]` | `{ all, tree1, tree2, tree3 }` characters, rounded to two significant digits: `n[classId][tree + 1]`; `0` = too few to show; a class missing from `n` has fewer than `minGroup` |
@@ -107,7 +109,9 @@ Only the file of the player's region (`AlmanacForever:Region()`, `"eu"` or `"us"
 States: `"ok"`, `"ageing"` from 10 days, `"expired"` after 21 days, `"nodata"` (no file for this
 region, or the region could not be told), `"unknown"` (the guild is not in the file: fewer than 20
 members, its roster was not read in the last 3 days, or its name is used by two guilds of the
-region). The age is in days (fractional; `nil` with `"nodata"`).
+region). The age is in days (fractional; `nil` with `"nodata"`). `now` as for Worn. After 21 days
+the list is removed from `AlmanacForever.guilds` at login too. Read the figures through `GetGuild`:
+the list in the file is one text (`format` 2) and its form may change.
 
 | Field | Meaning |
 |---|---|

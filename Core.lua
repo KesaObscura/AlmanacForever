@@ -1,14 +1,36 @@
--- Almanac Forever: data only, no frames, no saved variables.
+-- Almanac Forever: data only, no saved variables; one hidden frame for the check at login.
 -- Other addons read it through the functions below; the data file is rebuilt by the server every
 -- day and released only when it changed. built / builtTime: date of the data. The mana module is
 -- static item data and never expires; the worn and guilds modules expire (see below).
 AlmanacForever = AlmanacForever or {}
 local DB = AlmanacForever
 
+-- A second copy of the addon (two folders, an old one left behind): the newest code stays, in any
+-- load order; the data files keep the newest data the same way (they compare builtTime).
+local CORE = 2
+if (DB.CORE or 0) > CORE then return end
+DB.CORE = CORE
+
 DB.API = 1               -- version of the functions below
 -- empty until Data\Items.lua loads (a broken or missing data file never breaks a consumer's pairs())
 DB.items = DB.items or {}
 DB.drinks = DB.drinks or {}
+
+-- The time the age of the data is counted from: the realm's clock. The computer's clock can be set
+-- back, and old data would then count as fresh for ever. time() only where the game gives none.
+local function clock(now)
+  if now then return now end
+  local t = GetServerTime and GetServerTime()
+  if type(t) == "number" and t > 0 then return t end
+  return time()
+end
+
+-- Age in days of a module table, and whether it is past its window. A build more than a day in the
+-- future means the clock is wrong: that data counts as expired, never as fresh.
+local function age_of(m, window, now)
+  local age = (clock(now) - m.builtTime) / 86400
+  return age, age > (m.windowDays or window) or age < -1
+end
 
 -- The returned tables are shared and READ ONLY: copy what you need, never change them.
 -- items[id] = { spell, min, max, pct, over, cd, level, class, pvp, hpCost, hpCostPct, kind, save, seen, source }
@@ -27,18 +49,23 @@ end
 
 -- Module "worn" (Data\Worn.lua, rebuilt daily): what level 60 characters wear, as whole percents per
 -- class, talent tree and slot group. Aggregates only, no names. Unlike the item data it EXPIRES:
--- past its window (windowDays after the build) GetWorn returns nothing; the table itself stays in
--- AlmanacForever.worn.
+-- past its window (windowDays after the build) GetWorn returns nothing, and at login the figures
+-- are removed from AlmanacForever.worn too (its dates stay).
 -- Returns the table (READ ONLY) or nil, then the state: "ok", "ageing" (7+ days), "expired", "nodata",
 -- then the age in days.
 DB.WORN_API = 1
+local WORN_FIGURES = { "n", "items", "ench", "enchAny" }
 function DB:GetWorn(now)
   local w = self.worn
-  if type(w) ~= "table" or w.format ~= 1 or type(w.builtTime) ~= "number" or type(w.items) ~= "table" then
+  if type(w) ~= "table" or w.format ~= 1 or type(w.builtTime) ~= "number" then
     return nil, "nodata"
   end
-  local age = ((now or time()) - w.builtTime) / 86400
-  if age > (w.windowDays or 14) then return nil, "expired", age end
+  local age, expired = age_of(w, 14, now)
+  if expired then
+    for _, k in ipairs(WORN_FIGURES) do w[k] = nil end
+    return nil, "expired", age
+  end
+  if type(w.items) ~= "table" then return nil, "nodata" end
   return w, age >= 7 and "ageing" or "ok", age
 end
 
@@ -70,19 +97,34 @@ end
 --   joined7, left7, joined30, left30
 --                        a range code or nil (not known for this guild): 0 = fewer than 5,
 --                        1 = 5 to 10, 2 = 11 to 25, 3 = more than 25
+-- The file holds its guilds as one text ("name<TAB>figures" per line, format 2): the game reads a
+-- text fast and builds nothing for it; the lines are looked at only at the first GetGuild.
 DB.GUILDS_API = 1
-local parsed, parsedFor = {}, nil   -- per guild name: guilds with equal figures must not share one table
+local parsed, lines, parsedFor = {}, {}, nil   -- per guild name: guilds with equal figures must not share one table
 local function num(s) if s == "-" then return nil end return tonumber(s) end
+local function line_of(data, name)
+  if parsedFor ~= data then   -- another data table or text: nothing parsed is kept
+    parsed, lines, parsedFor = {}, {}, data
+    if type(data) == "string" then
+      for n, figures in data:gmatch("([^\t\n]+)\t([^\n]+)") do lines[n] = figures end
+    end
+  end
+  if type(data) == "table" then return data[name] end
+  return lines[name]
+end
 function DB:GetGuild(name, now)
   local g = self.guilds
-  if type(g) ~= "table" or g.format ~= 1 or type(g.builtTime) ~= "number" or type(g.data) ~= "table" then
+  if type(g) ~= "table" or (g.format ~= 1 and g.format ~= 2) or type(g.builtTime) ~= "number" then
     return nil, "nodata"
   end
-  local age = ((now or time()) - g.builtTime) / 86400
-  if age > (g.windowDays or 21) then return nil, "expired", age end
+  local age, expired = age_of(g, 21, now)
+  if expired then
+    g.data = nil
+    return nil, "expired", age
+  end
+  if type(g.data) ~= "table" and type(g.data) ~= "string" then return nil, "nodata" end
   local state = age >= 10 and "ageing" or "ok"
-  if parsedFor ~= g.data then parsed, parsedFor = {}, g.data end   -- another data table: nothing parsed is kept
-  local s = type(name) == "string" and g.data[name]
+  local s = type(name) == "string" and line_of(g.data, name)
   if not s then return nil, "unknown", age end
   local t = parsed[name]
   if not t then
@@ -93,4 +135,19 @@ function DB:GetGuild(name, now)
     parsed[name] = t
   end
   return t, state, age
+end
+
+-- At login the expired figures are removed from the tables as well: an addon that reads
+-- AlmanacForever.worn or .guilds directly gets nothing past the window either.
+function DB:Expire(now)
+  self:GetWorn(now)
+  self:GetGuild(nil, now)
+end
+if CreateFrame then
+  local f = CreateFrame("Frame")
+  f:RegisterEvent("PLAYER_LOGIN")
+  f:SetScript("OnEvent", function(frame)
+    frame:UnregisterAllEvents()
+    DB:Expire()
+  end)
 end

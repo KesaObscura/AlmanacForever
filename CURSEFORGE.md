@@ -19,7 +19,7 @@ You only need Almanac Forever when an addon uses it, for example [Full Mana Fore
 - **No player names in any file**, no lists of characters. Worn and Guilds hold only rounded totals. The guild figures are found by the guild's name. Small groups are left out.
 - **Nothing is collected in your game.** The addon has no saved variables and sends nothing anywhere; it only checks your region to load the right guild file.
 - **No old numbers:** after 14 days (Worn) or 21 days (Guilds) the addon's functions stop returning these figures. If Almanac Forever is not updated, addons that use these functions show nothing rather than old numbers.
-- **Light:** only data tables, no frames, no events.
+- **Light:** only data tables and one check at login, nothing else runs.
 
 ## Updates
 

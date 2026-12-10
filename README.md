@@ -83,7 +83,8 @@ end
 | `A:GetGuild(name [, now])` | `{ members, level60, attuned, active, joined7, left7, joined30, left30 }` or `nil`, state, age in days |
 | `A:Region()` | `"eu"`, `"us"` or `nil` |
 
-`now` is a Unix time and defaults to `time()`. Versions: `A.API`, `A.WORN_API`, `A.GUILDS_API`
+`now` is a Unix time and defaults to the realm's time (`GetServerTime()`; `time()` where the game
+gives none). Versions: `A.API`, `A.WORN_API`, `A.GUILDS_API`
 (the functions) and `A.format` (the mana data). A higher number than you know means something
 changed: check it and fall back quietly.
 
@@ -95,7 +96,7 @@ The full field list is in [docs/API.md](docs/API.md).
 |---|---|
 | `ok` | fresh |
 | `ageing` | older than usual (Worn 7+ days, Guilds 10+ days): usable, maybe show the date |
-| `expired` | too old (Worn after 14 days, Guilds after 21): nothing is returned |
+| `expired` | too old (Worn after 14 days, Guilds after 21): nothing is returned, and at login the figures are removed from the module's table too |
 | `nodata` | no data: an empty file, no file for this region, or the region could not be told |
 | `unknown` | Guilds only: this guild is not in the file (fewer than 20 members, its roster was not read in the last 3 days, or its name is used by two guilds of the region) |
 
@@ -131,8 +132,8 @@ Blizzard Entertainment.
 - **Do I have to install it?** Only if an addon you use asks for it. On its own it does nothing.
 - **Why so many updates?** The Worn figures change most days. A new file is uploaded only when
   something in it changed.
-- **Does it slow the game?** No: it only holds tables and has no frames and no events.
-  The guild file of the other region is not kept in memory.
+- **Does it slow the game?** No: it holds tables, and one hidden frame does a single check at
+  login, then stops listening. The guild file of the other region is not kept in memory.
 - **Classic Era, Hardcore or retail?** No: it is made for WoW Forever.
 - **Can I use it in my own addon?** Yes, that is what it is for. Open an issue if you need
   other data or fields.
@@ -145,8 +146,8 @@ Plain Lua 5.1, no libraries. Tests run outside the game:
 lua5.1 tests/run.lua
 ```
 
-They need the data files of a release (`Data/*.lua`). The `tests` folder is not part of the
-release zip.
+They need the data files of a release (`Data/*.lua`). A failure ends with exit code 1. The `tests`
+folder is not part of the release zip.
 
 Bugs and wishes: [issues](https://github.com/KesaObscura/AlmanacForever/issues). Please give
 the game version, the addon version and the dates of the data:
