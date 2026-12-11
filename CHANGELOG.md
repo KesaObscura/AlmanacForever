@@ -1,3 +1,9 @@
+## Almanac Forever 1.0.20261211
+
+Mana data for WoW Forever, read from the Battle.net API on December 11, 2026, in a new format: 2684 items (was 45) and 70 drinks. Besides mana restored, the module now holds cheaper spells, mana regeneration, Spirit, Intellect and maximum mana, from use, equip and chance-on-hit effects and from the stats of weapons and armour.
+
+For addon authors: the data format is now 2 (was 1), check `AlmanacForever.format`. Full Mana Forever reads it from version 1.0.5 on.
+
 ## Almanac Forever 1.0.20261209
 
 First release. Almanac Forever is a data library for WoW Forever with three modules:

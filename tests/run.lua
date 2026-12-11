@@ -15,8 +15,23 @@ now = DB.builtTime + 86400
 local items, built, fmt = DB:GetManaItems()
 check("items", type(items) == "table" and built == DB.built and fmt == DB.format)
 check("drinks", type(DB:GetDrinks()) == "table")
+local WHEN = { use = true, equip = true, proc = true, resurrect = true, permanent = true }
+local TARGET = { self = true, friendly = true, party = true, other = true, enemy = true }
+local FACTS = { "min", "pct", "costCut", "costCutPct", "mp5", "regenPct", "castRegenPct", "spirit", "spiritPct",
+                "int", "intPct", "maxMana", "save" }
 for id, it in pairs(items) do
-  check("item " .. id .. " has mana", (it.min and it.max and it.min <= it.max) or it.pct or it.save)
+  local fact = false
+  for _, t in ipairs({ it, it.equip or {}, it.proc or {}, it.stats or {} }) do
+    for _, f in ipairs(FACTS) do fact = fact or type(t[f]) == "number" or t[f] == true end
+  end
+  for _, sub in ipairs({ "equip", "proc", "stats" }) do
+    check("item " .. id .. " " .. sub .. " is a table", it[sub] == nil or type(it[sub]) == "table")
+  end
+  check("item " .. id .. " has a fact or a text", fact or (DB.format >= 2 and type(it.text) == "string"))
+  check("item " .. id .. " min and max", (it.min == nil) == (it.max == nil) and (not it.min or it.min <= it.max))
+  if DB.format >= 2 then
+    check("item " .. id .. " when and target", (it.when == nil or WHEN[it.when]) and (it.target == nil or TARGET[it.target]))
+  end
   check("item " .. id .. " seen", type(it.seen) == "string")
 end
 now = DB.builtTime + 400 * 86400
