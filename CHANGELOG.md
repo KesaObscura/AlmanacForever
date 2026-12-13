@@ -1,3 +1,12 @@
+## Almanac Forever 1.0.20261213
+
+Mana data for WoW Forever, updated from the Battle.net API on December 13, 2026: two changes. Full Mana Forever uses the new values as soon as this addon is updated.
+
+### Changed
+
+- Razorlash Root: now restores 600 mana over 10 sec (was 750 mana over 10 sec).
+- Tea with Sugar: now restores 1050 to 1750 mana (was 1313 to 2188 mana).
+
 ## Almanac Forever 1.0.20261211
 
 Mana data for WoW Forever, read from the Battle.net API on December 11, 2026, in a new format: 2684 items (was 45) and 70 drinks. Besides mana restored, the module now holds cheaper spells, mana regeneration, Spirit, Intellect and maximum mana, from use, equip and chance-on-hit effects and from the stats of weapons and armour.
