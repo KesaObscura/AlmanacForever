@@ -32,8 +32,7 @@ The figures are built on a server from public game data of WoW Forever. The serv
 public sources:
 
 - **Blizzard's Battle.net API**: guild rosters and the public pages of characters, such as level,
-  class, equipment, talents and achievements. The values in the files come from here, except a
-  few item values read from the item's text in the game because the API lacks them.
+  class, equipment, talents and achievements. All values in the files come from here.
 - **The Warcraft Logs API**: only to find characters and guilds. Player names in public reports
   and guild names in the guild list, with report codes and guild ids to keep track, show what to
   look up at Blizzard. Fights, rankings and parses are not read, and no value in the files is

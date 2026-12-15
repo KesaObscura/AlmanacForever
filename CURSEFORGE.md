@@ -8,7 +8,7 @@ You only need Almanac Forever when an addon uses it, for example [Full Mana Fore
 
 ## What is inside
 
-- **Mana:** what about 2,700 items do for mana (mana restored, cheaper spells, mana regeneration, Spirit, Intellect and maximum mana: potions, runes, mana gems, gear, enchants and more) and about 70 drinks. Read every day from the Blizzard Battle.net API; a few items the API does not list carry values read in the game.
+- **Mana:** what about 2,700 items do for mana (mana restored, cheaper spells, mana regeneration, Spirit, Intellect and maximum mana: potions, runes, mana gems, gear, enchants and more) and about 70 drinks. Read every day from the Blizzard Battle.net API.
 - **Worn:** what share of level 60 characters of each class and talent tree wears an item or has an enchant, per slot, in whole percents. Rebuilt every day.
 - **Guilds:** a few rounded figures per guild of 20 or more members: size, level 60s, attuned to Onyxia, activity, joins and leaves as ranges. EU and US; only your own region is loaded. Sizes are rebuilt every day, activity and joins and leaves every week.
 

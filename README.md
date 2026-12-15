@@ -21,7 +21,7 @@ addon. That is all.
 
 | Module | What it knows | Rebuilt |
 |---|---|---|
-| **Mana** | What about 2,700 items do for mana: mana restored, cheaper spells, mana regeneration, Spirit, Intellect and maximum mana (potions, runes, mana gems, gear, enchants and more), and about 70 drinks | daily, from the Battle.net API; a few items the API lacks carry values read in the game |
+| **Mana** | What about 2,700 items do for mana: mana restored, cheaper spells, mana regeneration, Spirit, Intellect and maximum mana (potions, runes, mana gems, gear, enchants and more), and about 70 drinks | daily, from the Battle.net API |
 | **Worn** | What share of level 60 characters of each class and talent tree wears an item or has an enchant, per slot, in whole percents | daily |
 | **Guilds** | A few rounded figures per guild of 20 or more members: size, level 60s, attuned to Onyxia, activity, joins and leaves as ranges (EU and US) | sizes daily, activity and joins/leaves weekly |
 
@@ -162,6 +162,5 @@ the game version, the addon version and the dates of the data:
 
 ## License
 
-Code: [MIT](LICENSE). The data files are figures derived from the Blizzard Battle.net API (a few
-item values were read from the item's text in the game); Blizzard Entertainment keeps all rights
-to its game data.
+Code: [MIT](LICENSE). The data files are figures derived from the Blizzard Battle.net API; Blizzard Entertainment keeps all rights to its game
+data.
