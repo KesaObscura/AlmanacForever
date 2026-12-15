@@ -33,7 +33,7 @@ only checks your region to load the right guild file.
 
 ![How the data gets to your addons](docs/images/almanac-forever-how-it-works.png)
 
-## For addon authors
+## Reading the data
 
 Add it to your TOC, as a hard or a soft dependency:
 
@@ -136,8 +136,8 @@ Blizzard Entertainment.
 - **Does it slow the game?** No: it holds tables, and one hidden frame does a single check at
   login, then stops listening. The guild file of the other region is not kept in memory.
 - **Classic Era, Hardcore or retail?** No: it is made for WoW Forever.
-- **Can I use it in my own addon?** Yes, that is what it is for. Open an issue if you need
-  other data or fields.
+- **Can I use it in my own addon?** It is made for the Forever addons, and its data and fields
+  change with them, so it is not offered as a library for other addons.
 
 ## Development
 

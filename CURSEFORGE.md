@@ -1,4 +1,4 @@
-**The data library behind WoW Forever addons: what items and drinks do for mana, what level 60 characters wear, and a few figures per guild. No window, no commands: other addons read it.**
+**The data library behind WoW Forever addons: what items and drinks do for mana, what level 60 characters wear, and a few figures per guild. No window, no commands: the Forever addons read it.**
 
 You only need Almanac Forever when an addon uses it, for example [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever) from its version 1.0.3 on. An addon that lists it as a required dependency gets it installed by the CurseForge app. Keep it updated like any other addon: that is all.
 
@@ -24,21 +24,6 @@ You only need Almanac Forever when an addon uses it, for example [Full Mana Fore
 ## Updates
 
 A server builds the data every day. A new file appears here only when something changed, which for the Worn figures is most days. The CurseForge app updates it like any other addon.
-
-## For addon authors
-
-Add `## Dependencies: AlmanacForever` (or `## OptionalDeps: AlmanacForever`) to your TOC and Almanac Forever to your project's **Relations** here (only a required relation is installed automatically), then read the global `AlmanacForever`:
-
-```lua
-local A = AlmanacForever
-if not A then return end                -- not installed
-local items, built = A:GetManaItems()   -- items[id] = { when, min, max, costCut, mp5, ... }
-local drinks = A:GetDrinks()
-local worn, state = A:GetWorn()         -- nil once the file is too old
-local guild = A:GetGuild("Guild Name")  -- { members, level60, attuned, active, ... } or nil
-```
-
-All fields, the freshness states and the version numbers: [README and API on GitHub](https://github.com/KesaObscura/AlmanacForever). Need other data? Open an [issue](https://github.com/KesaObscura/AlmanacForever/issues).
 
 ## Privacy and data source
 
