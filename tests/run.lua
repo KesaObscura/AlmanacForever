@@ -1,5 +1,5 @@
 -- lua5.1 tests/run.lua (from the addon folder): ends with "0 failed" and exit code 0; any failure
--- gives exit code 1, so a build that runs it stops
+-- gives exit code 1, so any automated run stops
 local failed, passed = 0, 0
 local function check(name, ok)
   if ok then passed = passed + 1 else failed = failed + 1; print("FAIL " .. name) end
@@ -147,7 +147,7 @@ for _, region in ipairs({ "eu", "us" }) do
         check(region .. " guild line " .. name, false)
       end
     end
-    -- an empty list is no error of the addon (how many guilds there should be: the build's own guard)
+    -- an empty list is no error of the addon (how many guilds there should be is not checked here)
     check(region .. " guild file has its list", type(DB.guilds.data) == "table" or type(DB.guilds.data) == "string")
     local mine = DB.guilds                         -- a second copy with older data does not replace it
     mine.builtTime = mine.builtTime + 86400

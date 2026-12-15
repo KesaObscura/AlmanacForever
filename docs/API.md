@@ -47,9 +47,8 @@ else its "Chance on hit:" texts.
 | `zone`, `requires` | limits named in the text: where it works; what it needs (`"Lei of Lillies"`) |
 | `spell` | spell id of the use effect |
 | `level`, `class`, `slot`, `pvp` | required level; only this class (`"MAGE"`); equipment slot (`"TRINKET"`); `true` = battlegrounds only |
-| `kind` | `"potion"`, `"rune"`, `"gear"`, `"save"` or `"other"`: only a hint, because which items share a cooldown is only visible in the game |
+| `kind` | `"potion"`, `"rune"`, `"gear"`, `"save"` or `"other"`: only a hint |
 | `seen` | the day the item was last read |
-| `source` | `"game"`: the Battle.net API has no entry for this item, so the values were read in the game; `nil` = read from the API |
 | `text` | the item's texts as the API gives them, one per line |
 
 **Sub-tables**, with the same field names:
@@ -69,9 +68,8 @@ All shares are fractions (`0.05` = 5 %).
 | `dur` | seconds |
 | `level`, `spell`, `seen` | as above |
 
-The values come from the item texts and stats of the Battle.net API. A few items the API does not
-list carry values read from the item's text in the game. The game itself is the truth: the data is
-a hint.
+The values come from the item texts and stats of the Battle.net API; an item the API does not list
+is not in the data. The game itself is the truth: the data is a hint.
 
 ## Worn
 

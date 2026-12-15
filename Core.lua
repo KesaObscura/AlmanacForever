@@ -34,11 +34,10 @@ local function age_of(m, window, now)
 end
 
 -- The returned tables are shared and READ ONLY: copy what you need, never change them.
--- items[id] = { spell, min, max, pct, over, cd, level, class, pvp, hpCost, hpCostPct, kind, save, seen, source }
--- seen: the day the value was last confirmed. source = "game": the Battle.net API has no entry for
--- this item, the value was read from the item's text in the game on that day (otherwise nil = API)
+-- items[id] = { spell, min, max, pct, over, cd, level, class, pvp, hpCost, hpCostPct, kind, save, seen }
+-- seen: the day the value was last confirmed (all values come from the Battle.net API)
 -- save = true: the item saves mana (min/max = about how much) instead of restoring it
--- kind: "potion", "rune", "gear", "save" or "other" (a guess: shared cooldowns are only visible in game)
+-- kind: "potion", "rune", "gear", "save" or "other" (only a hint)
 function DB:GetManaItems()
   return self.items, self.built, self.format
 end
