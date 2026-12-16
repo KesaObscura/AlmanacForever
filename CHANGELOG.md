@@ -4,10 +4,10 @@ Mana data for WoW Forever, updated from the Battle.net API on December 16, 2026:
 
 ### Removed
 
-- Item 11819: no longer listed in the Battle.net API, possibly changed for WoW Forever.
-- Item 11832: no longer listed in the Battle.net API, possibly changed for WoW Forever.
-- Item 18371: no longer listed in the Battle.net API, possibly changed for WoW Forever.
-- Item 9397: no longer listed in the Battle.net API, possibly changed for WoW Forever.
+- Item 11819: it was read in the game, not from the Battle.net API. Almanac now ships only Battle.net API data.
+- Item 11832: it was read in the game, not from the Battle.net API. Almanac now ships only Battle.net API data.
+- Item 18371: it was read in the game, not from the Battle.net API. Almanac now ships only Battle.net API data.
+- Item 9397: it was read in the game, not from the Battle.net API. Almanac now ships only Battle.net API data.
 
 ## Almanac Forever 1.0.20261213
 
