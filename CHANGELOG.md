@@ -1,3 +1,14 @@
+## Almanac Forever 1.0.20261216
+
+Mana data for WoW Forever, updated from the Battle.net API on December 16, 2026: four items removed. Full Mana Forever uses the new values as soon as this addon is updated.
+
+### Removed
+
+- Item 11819: no longer listed in the Battle.net API, possibly changed for WoW Forever.
+- Item 11832: no longer listed in the Battle.net API, possibly changed for WoW Forever.
+- Item 18371: no longer listed in the Battle.net API, possibly changed for WoW Forever.
+- Item 9397: no longer listed in the Battle.net API, possibly changed for WoW Forever.
+
 ## Almanac Forever 1.0.20261213
 
 Mana data for WoW Forever, updated from the Battle.net API on December 13, 2026: two changes. Full Mana Forever uses the new values as soon as this addon is updated.
