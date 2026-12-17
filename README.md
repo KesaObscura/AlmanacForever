@@ -6,7 +6,7 @@
 
 **Download:** [CurseForge](https://www.curseforge.com/wow/addons/almanac-forever), or the CurseForge app.
 
-A data library for **WoW Forever** (World of Warcraft: Forever, "Classic+", client 1.60.1).
+A data library for **WoW Forever** (World of Warcraft: Forever, "Classic+", client 1.60).
 It has **no window and no commands**: it holds game data, and other addons read it.
 [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever) is the first addon
 that reads it, from its version 1.0.3 on.

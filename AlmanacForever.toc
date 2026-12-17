@@ -1,5 +1,5 @@
-## Interface: 16001
-## Title: Almanac Forever
+## Interface: 16001, 16002
+## Title: |cffe3851aAlmanac Forever|r
 ## Notes: Data library for WoW Forever addons: mana items and drinks, gear worn at level 60, guild figures. No player names.
 ## Author: KesaObscura
 ## Version: @project-version@
