@@ -1,3 +1,51 @@
+## Almanac Forever 1.0.20261217
+
+Mana data for WoW Forever, updated from the Battle.net API on December 17, 2026: 62 changes.
+
+### Changed
+
+- Premier Centurion's Felweave Boots: now gives +13 Intellect while equipped (was +12 Intellect).
+- Premier Champion's Silken Gloves: now gives +13 Intellect while equipped (was +12 Intellect).
+- Premier Field Marshal's Chainmail Breastplate: now gives +13 Intellect while equipped (was +12 Intellect).
+- Premier Field Marshal's Chevalier Chestplate: now gives +13 Intellect while equipped (was +12 Intellect).
+- Premier Field Marshal's Dreadweave Robe: now gives +13 Intellect while equipped (was +12 Intellect).
+- Premier Field Marshal's Dreamhide Breastplate: now gives +8 Spirit, +13 Intellect while equipped (was +8 Spirit, +12 Intellect).
+- Premier Field Marshal's Linkmail Armor: now gives +15 Intellect while equipped (was +14 Intellect).
+- Premier Field Marshal's Luminous Chestplate: now gives 5 mana per 5 sec, +14 Intellect while equipped (was 5 mana per 5 sec, +13 Intellect).
+- Premier Field Marshal's Lunarhide Breastplate: now gives +16 Intellect while equipped (was +15 Intellect).
+- Premier Field Marshal's Mooncloth Vestments: now gives +9 Spirit, +15 Intellect while equipped (was +9 Spirit, +14 Intellect).
+- Premier Field Marshal's Scalemail Armor: now gives +15 Intellect while equipped (was +14 Intellect).
+- Premier Field Marshal's Silk Vestments: now gives +13 Intellect while equipped (was +12 Intellect).
+- Premier Field Marshal's Voidcloth Vestments: now gives +17 Intellect while equipped (was +16 Intellect).
+- Premier General's Chain Legguards: now gives +13 Intellect while equipped (was +12 Intellect).
+- Premier General's Felweave Pants: now gives +21 Intellect while equipped (was +20 Intellect).
+- Premier General's Kodohide Leggings: now gives +5 Spirit, +15 Intellect while equipped (was +5 Spirit, +14 Intellect).
+- Premier General's Lamellar Legplates: now gives +19 Intellect while equipped (was +18 Intellect).
+- Premier General's Magus Trousers: now gives +18 Intellect while equipped (was +17 Intellect).
+- Premier General's Mail Leggings: now gives +15 Intellect while equipped (was +14 Intellect).
+- Premier General's Ringmail Leggings: now gives +15 Intellect while equipped (was +14 Intellect).
+- Premier General's Satin Leggings: now gives +19 Intellect while equipped (was +18 Intellect).
+- Premier General's Silken Leggings: now gives +8 Spirit, +18 Intellect while equipped (was +8 Spirit, +17 Intellect).
+- Premier General's Wyrmhide Leggings: now gives +16 Intellect while equipped (was +15 Intellect).
+- Premier Grand Marshal's Barricade: now gives +12 Intellect while equipped (was +9 Intellect).
+- Premier Grand Marshal's Demolisher: now gives +21 Intellect while equipped (was +24 Intellect).
+- Premier Grand Marshal's Mageblade: now gives +11 Intellect while equipped (was +7 Intellect).
+- Premier Grand Marshal's Stave: now gives +18 Intellect while equipped (was +20 Intellect).
+- Premier Grand Marshal's Tome of Power: now gives +12 Intellect while equipped (was +14 Intellect).
+- Premier Grand Marshal's Tome of Restoration: now gives +12 Spirit, +12 Intellect while equipped (was +13 Spirit, +13 Intellect).
+- Premier Grand Marshal's Warhammer: now gives 4 mana per 5 sec, +7 Intellect while equipped (was 5 mana per 5 sec, +7 Intellect).
+- Premier High Warlord's Barricade: now gives +12 Intellect while equipped (was +9 Intellect).
+- Premier High Warlord's Battle Mace: now gives 4 mana per 5 sec, +7 Intellect while equipped (was 5 mana per 5 sec, +7 Intellect).
+- Premier High Warlord's Destroyer: now gives +21 Intellect while equipped (was +24 Intellect).
+- Premier High Warlord's Spellblade: now gives +11 Intellect while equipped (was +7 Intellect).
+- Premier High Warlord's Tome of Destruction: now gives +12 Intellect while equipped (was +14 Intellect).
+- Premier High Warlord's Tome of Mending: now gives +12 Spirit, +12 Intellect while equipped (was +13 Spirit, +13 Intellect).
+- Premier High Warlord's War Staff: now gives +18 Intellect while equipped (was +20 Intellect).
+- Premier Knight-Captain's Scalemail Waistband: now gives +19 Intellect while equipped (was +18 Intellect).
+- Premier Legionnaire's Mail Waistband: now gives +19 Intellect while equipped (was +18 Intellect).
+- Premier Lieutenant Commander's Mooncloth Gloves: now gives +13 Intellect while equipped (was +12 Intellect).
+- … and 22 more.
+
 ## Almanac Forever 1.0.20261216
 
 Mana data for WoW Forever, updated from the Battle.net API on December 16, 2026: four items removed. Full Mana Forever uses the new values as soon as this addon is updated.
