@@ -1,3 +1,34 @@
+## Almanac Forever 1.0.20261223
+
+Mana data for WoW Forever, updated from the Battle.net API on December 23, 2026: 24 changes.
+
+### Changed
+
+- Alterac Manna Biscuit: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Arathi Basin Enriched Ration: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Arathi Basin Field Ration: now restores 2648 mana over 30 sec (was 2117 mana over 30 sec).
+- Arathi Basin Iron Ration: now restores 3975 mana over 30 sec (was 3178 mana over 30 sec).
+- Blessed Sunfruit Juice: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Bottled Alterac Spring Water: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Darkspear Islands Enriched Ration: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Darkspear Islands Field Ration: now restores 2648 mana over 30 sec (was 2117 mana over 30 sec).
+- Darkspear Islands Iron Ration: now restores 3975 mana over 30 sec (was 3178 mana over 30 sec).
+- Defiler's Enriched Ration: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Defiler's Field Ration: now restores 2648 mana over 30 sec (was 2117 mana over 30 sec).
+- Defiler's Iron Ration: now restores 3975 mana over 30 sec (was 3178 mana over 30 sec).
+- Enriched Manna Biscuit: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Essence Mango: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Fizzy Energy Drink: now restores 1514 mana over 21 sec (was 1211 mana over 21 sec).
+- Highlander's Enriched Ration: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Highlander's Field Ration: now restores 2648 mana over 30 sec (was 2117 mana over 30 sec).
+- Highlander's Iron Ration: now restores 3975 mana over 30 sec (was 3178 mana over 30 sec).
+- Morning Glory Dew: now restores 3525 mana over 30 sec (was 2821 mana over 30 sec).
+- Raw Greater Sagefish: now restores 1062 mana over 21 sec (was 848 mana over 21 sec).
+- Raw Sagefish: now restores 379 mana over 21 sec (was 302 mana over 21 sec).
+- Warsong Gulch Enriched Ration: now restores 5301 mana over 30 sec (was 4240 mana over 30 sec).
+- Warsong Gulch Field Ration: now restores 2648 mana over 30 sec (was 2117 mana over 30 sec).
+- Warsong Gulch Iron Ration: now restores 3975 mana over 30 sec (was 3178 mana over 30 sec).
+
 ## Almanac Forever 1.0.20261217
 
 Mana data for WoW Forever, updated from the Battle.net API on December 17, 2026: 62 changes.
